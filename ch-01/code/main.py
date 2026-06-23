@@ -15,7 +15,7 @@ load_dotenv()
 
 client = OpenAIChatCompletionClient(
     model="groq/compound",
-    api_key="GROQ_API_KEY_HERE",
+    api_key=os.environ["GROQ_API_KEY"],
     base_url="https://api.groq.com/openai/v1"
     )
 
