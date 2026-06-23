@@ -1,0 +1,156 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
+
+  // ============================================================
+  // AGENTS - Budget-Optimized Architecture ($60/mo Sustain)
+  // ============================================================
+  "agents": {
+    "sisyphus": {
+      // Sisyphus runs constantly. Qwen3.7 Plus is incredibly smart but costs half the price of Kimi K2.7 Code.
+      "model": "opencode-go/kimi-k2.6",
+      "fallback_models": [
+        "opencode-go/qwen3.7-plus",
+        "opencode-go/minimax-m3"
+      ]
+    },
+
+    "prometheus": {
+      // Planning only runs once at the start. It is safe to use a premium, expensive brain here.
+      "model": "opencode-go/glm-5.2",
+      "fallback_models": [
+        "opencode-go/qwen3.7-max",
+        "opencode-go/deepseek-v4-pro"
+      ]
+    },
+
+    "oracle": {
+      // Deep architectural review. Runs infrequently.
+      "model": "opencode-go/deepseek-v4-pro",
+      "fallback_models": [
+        "opencode-go/qwen3.7-plus"
+      ]
+    },
+
+    "momus": {
+      // QA checking. MiniMax M3 is highly capable but extremely cheap.
+      "model": "opencode-go/minimax-m3",
+      "fallback_models": [
+        "opencode-go/qwen3.7-plus"
+      ]
+    },
+
+    "metis": {
+      "model": "opencode-go/minimax-m3",
+      "fallback_models": [
+        "opencode-go/qwen3.7-plus"
+      ]
+    },
+
+    "hephaestus": {
+      // Hephaestus does the heavy autonomous coding. Qwen3.7 Plus provides the best code-to-cost ratio.
+      "model": "opencode-go/qwen3.7-plus",
+      "fallback_models": [
+        "opencode-go/kimi-k2.7-code",
+        "opencode-go/deepseek-v4-pro"
+      ]
+    },
+
+    "explore": {
+      // Grepping and codebase reading burns massive context windows. V4 Flash is practically free ($0.14/1M).
+      "model": "opencode-go/deepseek-v4-flash",
+      "fallback_models": [
+        "opencode-go/qwen3.6-plus-free"
+      ]
+    },
+
+    "librarian": {
+      // External docs lookup. Needs speed, not reasoning.
+      "model": "opencode-go/deepseek-v4-flash",
+      "fallback_models": [
+        "opencode-go/qwen3.6-plus-free"
+      ]
+    },
+
+    "atlas": {
+      // Atlas just updates markdown checklists and manages tmux. Never waste a premium model here.
+      "model": "opencode-go/deepseek-v4-flash",
+      "fallback_models": [
+        "opencode-go/minimax-m3"
+      ]
+    }
+  },
+
+  // ============================================================
+  // CATEGORIES - Intent Routing
+  // ============================================================
+  "categories": {
+    "ultrabrain": {
+      "model": "opencode-go/qwen3.7-max",
+      "fallback_models": ["opencode-go/glm-5.2"]
+    },
+    "deep": {
+      // The only place Kimi K2.7 Code is allowed to run freely.
+      "model": "opencode-go/kimi-k2.7-code",
+      "fallback_models": ["opencode-go/deepseek-v4-pro"]
+    },
+    "unspecified-high": {
+      "model": "opencode-go/qwen3.7-plus",
+      "fallback_models": ["opencode-go/minimax-m3"]
+    },
+    "visual-engineering": {
+      "model": "opencode-go/mimo-v2.5-pro",
+      "fallback_models": ["opencode-go/mimo-v2.5"]
+    },
+    "artistry": {
+      "model": "opencode-go/minimax-m3",
+      "fallback_models": ["opencode-go/minimax-m2.7"]
+    },
+    "writing": {
+      "model": "opencode-go/minimax-m3",
+      "fallback_models": ["opencode-go/qwen3.7-plus"]
+    },
+    "unspecified-low": {
+      "model": "opencode-go/deepseek-v4-flash",
+      "fallback_models": ["opencode-go/minimax-m3"]
+    },
+    "quick": {
+      "model": "opencode-go/deepseek-v4-flash",
+      "fallback_models": ["opencode-go/minimax-m3"]
+    }
+  },
+
+  // ============================================================
+  // BACKGROUND TASKS - Concurrency Safety
+  // ============================================================
+  "background_task": {
+    "defaultConcurrency": 3,
+    "providerConcurrency": {
+      "opencode": 5,
+      "opencode-go": 5
+    },
+    "modelConcurrency": {
+      "opencode-go/deepseek-v4-flash": 5,
+      "opencode-go/qwen3.7-plus": 4,
+      "opencode-go/minimax-m3": 4,
+      "opencode-go/deepseek-v4-pro": 2,
+      "opencode-go/kimi-k2.7-code": 2,
+      "opencode-go/qwen3.7-max": 2,
+      "opencode-go/glm-5.2": 1
+    }
+  },
+
+  "runtime_fallback": {
+    "enabled": true,
+    "max_fallback_attempts": 3,
+    "cooldown_seconds": 60,
+    "timeout_seconds": 30,
+    "notify_on_fallback": true
+  },
+
+  "experimental": {
+    "aggressive_truncation": true,
+    "task_system": true
+  },
+
+  "tmux": { "enabled": true }
+}
